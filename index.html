@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dynamic Percentage Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2 id="head">Percentage Calculator</h2>
+    <div class="container">
+        <label>Number of Subjects:</label>
+        <input type="number" id="tot_sub">
+        <button onclick="createInputs()">Create Fields</button>
+
+        <br><br>
+
+        <!-- Marks will appear here -->
+        <div id="marksContainer"></div>
+
+        <br>
+        <button onclick="calculate()">Calculate Percentage</button>
+
+        <h3 id="result"></h3>
+    </div>
+    <!-- Enter number of subjects -->
+    <script>
+
+        function createInputs() {
+            let n = Number(document.getElementById("tot_sub").value);
+            let container = document.getElementById("marksContainer");
+
+            container.innerHTML = "";  // clear old inputs
+
+            for (let i = 1; i <= n; i++) {
+                container.innerHTML +=
+                    "Subject " + i + " Marks: <input type='number' id='marks" + i + "'><br><br>";
+            }
+        }
+
+        function calculate() {
+            let n = Number(document.getElementById("tot_sub").value);
+            let s = 0;
+
+            for (let i = 1; i <= n; i++) {
+                let value = Number(document.getElementById("marks" + i).value);
+                s += value;
+            }
+            //percentage
+            let per = s / (n * 100) * 100;
+
+            //grade
+            let g;
+            if (per >= 90) {
+                g = "A+";
+            } else if (per >= 80) {
+                g = "A";
+            } else if (per >= 70) {
+                g = "B";
+            } else if (per >= 60) {
+                g = "C";
+            } else if (per >= 50) {
+                g = "D";
+            } else {
+                g = "F";
+            }
+            document.getElementById("result").innerText =
+                "Total Marks: " + s + " | Percentage: " + per + "%" + " | Grade is: " + g;
+        }
+
+    </script>
+
+</body>
+
+</html>

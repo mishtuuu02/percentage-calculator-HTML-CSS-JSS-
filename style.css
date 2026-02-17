@@ -1,0 +1,22 @@
+
+body{
+    background-color: black;
+}
+#head{
+    height: 50px;
+    color:white ;
+    background-color: black;
+    text-align: center;
+    font-size: xx-large;
+}
+.container{
+    color: aliceblue;
+    background-color: black;
+    text-align: center;
+}
+button{
+    background-color: rgb(171, 187, 31);
+    font-size: large;
+    border-style:solid ;
+    border-radius: 10cap;
+}
